@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+work/npm-cache/
+work/electron-cache/
+work/downloads/
+work/runner-*.log*
+local/
+outputs/
+tmp/
+work/

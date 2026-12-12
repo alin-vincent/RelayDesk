@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RelayDesk</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="rail">
+      <div class="brand">
+        <span class="mark">R</span>
+        <div>RelayDesk<small>Agent control plane</small></div>
+      </div>
+      <nav>
+        <button class="nav active" data-page="mission">
+          ⌘ <span>Mission control</span></button
+        ><button class="nav" data-page="agents">
+          ◈ <span>Local agents</span></button
+        ><button class="nav" data-page="settings">
+          ⚙ <span>Settings</span>
+        </button>
+      </nav>
+      <div class="rail-foot"><span class="dot"></span> Desktop runtime</div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">WORKSPACE / LOCAL</p>
+          <h1 id="page-title">Mission control</h1>
+        </div>
+        <div class="header-actions">
+          <button class="directory-open" id="directory-open">▣ Open directory</button><span class="workspace-pill" id="workspace-pill">No workspace selected</span>
+          <button class="master-control" id="master-control">⌖ Agent cursor: OFF</button>
+          <span class="status"><i></i> System ready</span
+          ><button class="ghost" id="open-settings">Configure</button>
+        </div>
+      </header>
+
+      <section class="page active" id="mission-page">
+        <div class="composer">
+          <div class="composer-top">
+            <span>NEW MISSION</span><span id="char-count">0 / 4,000</span>
+          </div>
+          <textarea
+            id="goal"
+            maxlength="4000"
+            placeholder="What should the agent team accomplish?&#10;&#10;Example: Compare three approaches to improve our onboarding conversion, identify risks, and deliver a prioritized recommendation."
+          ></textarea>
+          <div id="attachment-preview" class="attachment-preview hidden"></div>
+          <div class="composer-foot">
+            <div>
+              <span class="chip">OpenAI coordinator</span
+              ><span class="chip" id="worker-count">5 local workers</span
+              ><label class="chip attach"
+                >＋ Attach image<input
+                  id="image-input"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+              /></label>
+            </div>
+            <div class="mission-actions"><span class="cursor-pill">⌖ Agent cursor <b id="mission-cursor">0, 0</b> · separate</span><button class="run" id="run-button">Run mission <b>→</b></button></div>
+          </div>
+        </div>
+        <div class="metrics">
+          <article>
+            <span>ACTIVE RUNNERS</span><strong id="active-count">0</strong
+            ><small>of <b id="total-count">3</b> available</small>
+          </article>
+          <article>
+            <span>TASKS COMPLETE</span><strong id="complete-count">0</strong
+            ><small id="task-total">No active mission</small>
+          </article>
+          <article>
+            <span>ELAPSED</span><strong id="elapsed">00:00</strong
+            ><small>Current run</small>
+          </article>
+          <article>
+            <span>RUN STATUS</span
+            ><strong class="text-metric" id="run-status">Idle</strong
+            ><small id="run-detail">Ready for a mission</small>
+          </article>
+        </div>
+        <div class="workspace">
+          <section class="panel execution">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">LIVE EXECUTION</span>
+                <h2>Agent activity</h2>
+              </div>
+              <button class="danger hidden" id="cancel-button">Stop run</button>
+            </div>
+            <div id="timeline" class="timeline empty">
+              <div class="empty-art">◇</div>
+              <h3>No mission running</h3>
+              <p>Your coordinator and local workers will appear here.</p>
+            </div>
+          </section>
+          <aside class="panel output">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">FINAL OUTPUT</span>
+                <h2>Synthesis</h2>
+              </div>
+              <button class="icon" id="copy-output" title="Copy">□</button>
+            </div>
+            <div id="output" class="output-body muted">
+              Completed work will be assembled here by the coordinator.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="agents-page">
+        <div class="section-intro">
+          <div>
+            <h2>Local agent runners</h2>
+            <p>
+              Text, vision, and image workers plus bounded deterministic agent
+              tools.
+            </p>
+          </div>
+          <button class="run" id="add-agent">+ Add runner</button>
+        </div>
+        <div class="tool-strip">
+          <span class="eyebrow">AGENT TOOLS</span
+          ><span class="chip">⌁ Calculator</span
+          ><span class="chip">◷ Current time</span
+          ><span class="chip">◉ Runner health</span
+          ><span class="chip">▤ Directory list</span
+          ><span class="chip">⌕ Directory search</span
+          ><span class="chip">▣ Open folder in Explorer</span
+          ><span class="chip">▥ File read</span
+          ><span class="chip">▧ Create &amp; open CV PDF</span
+          ><span class="chip">▤ Open PDF</span
+          ><span class="chip">✉ Generate email draft · unsent</span
+          ><span class="chip">⚙ Open system Settings</span
+          ><span class="chip">◉ Wi-Fi off · admin</span
+          ><span class="chip">⇩ Official download · checksummed</span
+          ><span class="chip">▣ Desktop plan · approval-gated</span>
+        </div>
+        <div id="agent-grid" class="agent-grid"></div>
+      </section>
+
+      <section class="page" id="settings-page">
+        <div class="settings-grid">
+          <section class="panel form-panel">
+            <span class="eyebrow">COORDINATOR</span>
+            <h2>Coordinator mode</h2>
+            <label>Run coordinator with<select id="coordinator-mode" class="field"><option value="openai">OpenAI API</option><option value="local">Local model</option></select></label>
+            <label id="local-coordinator-row">Local coordinator model<select id="local-coordinator" class="field"></select></label>
+            <p class="hint">Local mode uses a text worker endpoint for planning and final synthesis. It does not need an OpenAI API key.</p>
+            <div id="openai-coordinator-fields">
+            <label
+              >API key<input
+                id="openai-key"
+                type="password"
+                autocomplete="off"
+                placeholder="sk-…" /></label
+            ><label
+              >Coordinator model<input
+                id="openai-model"
+                placeholder="gpt-6.2-sol"
+            /></label>
+            <p class="hint">
+              The key is encrypted using your operating system credential store
+              and never sent to the renderer.
+            </p>
+            </div>
+          </section>
+          <section class="panel form-panel">
+            <span class="eyebrow">DIAGNOSTICS</span>
+            <h2>Runner health</h2>
+            <div id="health-list" class="health-list">
+              Run a connection test to check every local endpoint.
+            </div>
+            <button class="ghost wide" id="test-connections">
+              Test local connections
+            </button>
+          </section>
+        </div>
+        <div class="savebar">
+          <span id="save-state">Changes are saved locally.</span
+          ><button class="run" id="save-settings">Save configuration</button>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

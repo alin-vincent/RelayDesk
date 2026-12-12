@@ -1,0 +1,40 @@
+{
+  "name": "relaydesk-orchestrator",
+  "version": "1.0.0",
+  "description": "Desktop multi-agent orchestrator with OpenAI planning and local Hugging Face workers",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "openai": "^6.16.0"
+  },
+  "devDependencies": {
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ai.relaydesk.orchestrator",
+    "productName": "RelayDesk",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": ["src/*.py", "node_modules/@nut-tree-fork/**/*", "node_modules/@nut-tree/**/*"],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
